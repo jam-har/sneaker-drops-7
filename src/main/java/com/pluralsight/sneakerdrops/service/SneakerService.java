@@ -42,7 +42,7 @@ public class SneakerService {
     public Sneaker create(Sneaker sneaker) {
         sneaker.setSneakerId(0);
         if(sneakerRepository.existsByBrandAndModel(sneaker.getBrand(), sneaker.getModel())){
-            return null;
+            return null;//no else make the if before setSneaker
         } else return sneakerRepository.save(sneaker);
     }
 

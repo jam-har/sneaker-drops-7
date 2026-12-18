@@ -44,7 +44,7 @@ public class SneakerController {
 
     @PostMapping
     public ResponseEntity<Sneaker> create(@Valid @RequestBody Sneaker sneaker) {
-        Sneaker saved = sneakerService.create(sneaker);
+        Sneaker saved = sneakerService.create(sneaker);//if(save == null){throw new responsestatusexception(http conflict)}
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
@@ -76,3 +76,4 @@ public class SneakerController {
         return ResponseEntity.noContent().build();
     }
 }
+//private void checkReleaseYear(Sneaker sneaker){int nextYear = local date.now().getYear() + 1 if sneaker.getReleaseYear > nextYear, throw bad request exception}
