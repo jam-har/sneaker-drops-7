@@ -8,8 +8,6 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static org.antlr.v4.runtime.tree.xpath.XPath.findAll;
-
 @Service
 public class SneakerService {
     private final SneakerRepository sneakerRepository;
@@ -28,9 +26,9 @@ public class SneakerService {
 
     public List<Sneaker> search(String brand, BigDecimal minPrice, BigDecimal maxPrice, Boolean limited){
         List<Sneaker> sneakers = sneakerRepository.findAll();
-/*        if(brand !=null){
+        if(brand !=null){
             sneakers = sneakerRepository.findByBrand(brand);
-        }else{sneakers = sneakerRepository.findAll();}*/
+        }else{sneakers = sneakerRepository.findAll();}
 
         return sneakers.stream()
                 .filter(sneaker -> brand == null || sneaker.getBrand().equalsIgnoreCase(brand))

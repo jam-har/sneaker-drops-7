@@ -1,8 +1,11 @@
 package com.pluralsight.sneakerdrops.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
 import java.math.BigDecimal;
+
+
 
 @Entity
 @Table(name = "sneakers")
@@ -12,9 +15,11 @@ public class Sneaker {
     @Column(name = "sneaker_id")
     private int sneakerId;
 
+    @NotBlank(message = "A brand is required")
     @Column(name = "brand")
     private String brand;
 
+    @NotBlank(message = "A model is required")
     @Column(name = "model")
     private String model;
 
