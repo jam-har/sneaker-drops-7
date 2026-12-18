@@ -2,6 +2,7 @@ package com.pluralsight.sneakerdrops.controllers;
 
 import com.pluralsight.sneakerdrops.models.Sneaker;
 import com.pluralsight.sneakerdrops.service.SneakerService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -42,13 +43,13 @@ public class SneakerController {
     }
 
     @PostMapping
-    public ResponseEntity<Sneaker> create(@RequestBody Sneaker sneaker) {
+    public ResponseEntity<Sneaker> create(@Valid @RequestBody Sneaker sneaker) {
         Sneaker saved = sneakerService.create(sneaker);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
     @PutMapping("/{id}")
-    public Sneaker update(@PathVariable int id, @RequestBody Sneaker sneaker) {
+    public Sneaker update(@PathVariable int id, @Valid @RequestBody Sneaker sneaker) {
         Sneaker updated = sneakerService.update(id, sneaker);
 
         if(id <= 0){
@@ -62,7 +63,7 @@ public class SneakerController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable int id) {
+    public ResponseEntity<Void> delete( @Valid @PathVariable int id) {
         boolean deleted = sneakerService.delete(id);
 
         if(id <= 0){

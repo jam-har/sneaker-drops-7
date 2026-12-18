@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface SneakerRepository extends JpaRepository<Sneaker, Integer> {
     List<Sneaker> findByBrand(String brand);
+    boolean existsByBrandAndModel(String brand, String model);
 }
